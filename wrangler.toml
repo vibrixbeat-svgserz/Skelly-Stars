@@ -1,16 +1,8 @@
 name = "skelly-api"
-main = "src/index.js"
+main = "index.js"
 compatibility_date = "2026-12-28"
-
-[vars]
-APP_ORIGIN = "https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPOSITORY"
-TASK_PUBLISH_PRICE = "50"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "skelly-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
-migrations_dir = "migrations"
-
-[triggers]
-crons = ["* * * * *"]
+database_id = "98eb759b-5498-4ccf-b3e8-7a81bc501554"
