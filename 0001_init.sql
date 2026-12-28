@@ -1,0 +1,11 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS users (telegram_id TEXT PRIMARY KEY, username TEXT, first_name TEXT, reward_credits INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS giveaways (id TEXT PRIMARY KEY, owner_id TEXT NOT NULL, title TEXT NOT NULL, description TEXT, prize TEXT, winner_count INTEGER NOT NULL DEFAULT 1, ends_at TEXT, manual_close INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'active', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(owner_id) REFERENCES users(telegram_id));
+CREATE TABLE IF NOT EXISTS giveaway_entries (giveaway_id TEXT NOT NULL, user_id TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(giveaway_id,user_id), FOREIGN KEY(giveaway_id) REFERENCES giveaways(id), FOREIGN KEY(user_id) REFERENCES users(telegram_id));
+CREATE TABLE IF NOT EXISTS tasks (id TEXT PRIMARY KEY, owner_id TEXT NOT NULL, title TEXT NOT NULL, description TEXT NOT NULL, reward_stars INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'pending_payment', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(owner_id) REFERENCES users(telegram_id));
+CREATE TABLE IF NOT EXISTS task_orders (id TEXT PRIMARY KEY, task_id TEXT NOT NULL, user_id TEXT NOT NULL, payload TEXT NOT NULL UNIQUE, amount INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'pending', telegram_charge_id TEXT UNIQUE, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(task_id) REFERENCES tasks(id));
+CREATE TABLE IF NOT EXISTS task_completions (task_id TEXT NOT NULL, user_id TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'submitted', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(task_id,user_id), FOREIGN KEY(task_id) REFERENCES tasks(id));
+CREATE TABLE IF NOT EXISTS payments (charge_id TEXT PRIMARY KEY, user_id TEXT NOT NULL, amount INTEGER NOT NULL, currency TEXT NOT NULL, payload TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS winners (giveaway_id TEXT NOT NULL, user_id TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(giveaway_id,user_id));
+CREATE INDEX IF NOT EXISTS idx_giveaways_status_end ON giveaways(status,ends_at);
+CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status,created_at);
