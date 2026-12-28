@@ -1,6 +1,6 @@
 window.SKELLY_CONFIG = {
-  API_BASE: 'https://YOUR-WORKER.workers.dev',
-  BOT_USERNAME: 'YOUR_BOT_USERNAME',
+API_BASE: 'https://skelly-api.vibrixbeat.workers.dev',
+BOT_USERNAME: 'Skelly_Stars_bot',
   // Firebase Console → Project settings → General → Your apps → Web app
   FIREBASE: {
     apiKey: 'YOUR_FIREBASE_API_KEY',
